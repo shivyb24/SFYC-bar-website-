@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Fernando Yacht Club Bar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#0b2d5f;
+--secondary:#ffffff;
+--glass:rgba(255,255,255,.12);
+--border:rgba(255,255,255,.18);
+--gold:#d8b46a;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:#08111f;
+color:white;
+overflow-x:hidden;
+}
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.75)),
+url("background.jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.hero-content{
+animation:fadeIn 2s ease;
+}
+
+.logo{
+width:220px;
+max-width:70%;
+filter:drop-shadow(0 0 25px rgba(255,255,255,.3));
+animation:float 4s ease-in-out infinite;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:4rem;
+margin-top:20px;
+letter-spacing:2px;
+}
+
+.hero p{
+font-size:1.1rem;
+margin-top:10px;
+opacity:.9;
+}
+
+.scroll-indicator{
+position:absolute;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+font-size:14px;
+animation:bounce 2s infinite;
+}
+
+.menu-container{
+padding:60px 20px;
+max-width:1200px;
+margin:auto;
+}
+
+.section{
+margin-bottom:40px;
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.category{
+backdrop-filter:blur(18px);
+background:var(--glass);
+border:1px solid var(--border);
+border-radius:25px;
+padding:25px;
+margin-bottom:25px;
+box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+
+.category h2{
+font-family:'Cormorant Garamond',serif;
+font-size:2.2rem;
+color:var(--gold);
+margin-bottom:20px;
+}
+
+.drink-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:12px;
+}
+
+.drink{
+padding:14px;
+border-radius:12px;
+background:rgba(255,255,255,.05);
+transition:.3s;
+}
+
+.drink:hover{
+transform:translateY(-4px);
+background:rgba(255,255,255,.1);
+}
+
+.info-card{
+text-align:center;
+backdrop-filter:blur(18px);
+background:var(--glass);
+border:1px solid var(--border);
+padding:30px;
+border-radius:25px;
+margin-top:40px;
+}
+
+.info-card h2{
+margin-bottom:20px;
+color:var(--gold);
+font-family:'Cormorant Garamond',serif;
+font-size:2rem;
+}
+
+.floating{
+position:fixed;
+right:20px;
+display:flex;
+flex-direction:column;
+gap:12px;
+z-index:999;
+bottom:20px;
+}
+
+.float-btn{
+width:60px;
+height:60px;
+border-radius:50%;
+background:rgba(11,45,95,.9);
+display:flex;
+justify-content:center;
+align-items:center;
+text-decoration:none;
+color:white;
+font-size:24px;
+backdrop-filter:blur(10px);
+box-shadow:0 5px 20px rgba(0,0,0,.4);
+transition:.3s;
+}
+
+.float-btn:hover{
+transform:scale(1.1);
+}
+
+.progress{
+position:fixed;
+top:0;
+left:0;
+height:4px;
+background:var(--gold);
+width:0%;
+z-index:1000;
+}
+
+footer{
+padding:40px;
+text-align:center;
+opacity:.8;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+@keyframes bounce{
+0%,100%{transform:translate(-50%,0);}
+50%{transform:translate(-50%,-10px);}
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:2.6rem;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<section class="hero">
+<div class="hero-content">
+
+<img src="logo.png" class="logo" alt="SFYC Logo">
+
+<h1>San Fernando Yacht Club</h1>
+
+<p>Premium Bar Menu</p>
+
+</div>
+
+<div class="scroll-indicator">
+▼ Scroll to Explore
+</div>
+</section>
+
+<div class="menu-container">
+
+<div class="section">
+
+<div class="category">
+<h2>🥃 Whiskeys</h2>
+<div class="drink-grid">
+<div class="drink">Johnnie Walker Black</div>
+<div class="drink">Old Par</div>
+<div class="drink">Jameson</div>
+<div class="drink">Black & White</div>
+<div class="drink">Dewar's</div>
+<div class="drink">Label 5</div>
+</div>
+</div>
+
+<div class="category">
+<h2>🏴‍☠️ Rums</h2>
+<div class="drink-grid">
+<div class="drink">White Oak</div>
+<div class="drink">Royal Oak</div>
+<div class="drink">Angostura 7</div>
+<div class="drink">Black Label</div>
+<div class="drink">Puncheon</div>
+<div class="drink">Angostura Tamboo</div>
+</div>
+</div>
+
+<div class="category">
+<h2>🍸 Vodkas</h2>
+<div class="drink-grid">
+<div class="drink">Absolut</div>
+<div class="drink">Grey Goose</div>
+<div class="drink">Tito's</div>
+<div class="drink">Cîroc</div>
+</div>
+</div>
+
+<div class="category">
+<h2>🌿 Gins</h2>
+<div class="drink-grid">
+<div class="drink">Tanqueray</div>
+<div class="drink">Hendrick's</div>
+<div class="drink">Gordon's</div>
+<div class="drink">Bombay Sapphire</div>
+</div>
+</div>
+
+<div class="category">
+<h2>🍹 Cocktails</h2>
+<div class="drink-grid">
+<div class="drink">Sex on the Beach</div>
+<div class="drink">Piña Colada</div>
+<div class="drink">Mudslide</div>
+<div class="drink">Margarita (Peach)</div>
+<div class="drink">Margarita (Strawberry)</div>
+<div class="drink">Margarita (Lime)</div>
+<div class="drink">Mojito</div>
+</div>
+</div>
+
+<div class="category">
+<h2>🍺 Beers</h2>
+<div class="drink-grid">
+<div class="drink">Coors Light</div>
+<div class="drink">Stag</div>
+<div class="drink">Carib</div>
+<div class="drink">Carib Pilsner</div>
+<div class="drink">Carib Malta</div>
+<div class="drink">Banks</div>
+<div class="drink">Heineken Light</div>
+<div class="drink">Heineken Regular</div>
+<div class="drink">Heineken Zero</div>
+<div class="drink">Michelob Ultra</div>
+<div class="drink">Corona</div>
+<div class="drink">Modelo Light</div>
+<div class="drink">Modelo Dark</div>
+<div class="drink">Caribe</div>
+<div class="drink">Shandy Lime</div>
+<div class="drink">Shandy Ginger</div>
+<div class="drink">Shandy Sorrel</div>
+<div class="drink">Rude Boy Regular</div>
+<div class="drink">Rude Boy Passion Mango</div>
+</div>
+</div>
+
+<div class="category">
+<h2>🥂 Shots</h2>
+<div class="drink-grid">
+<div class="drink">Jager Bomb</div>
+<div class="drink">Kamikaze</div>
+<div class="drink">Apple Pie</div>
+<div class="drink">Baby Guinness</div>
+</div>
+</div>
+
+<div class="category">
+<h2>🍷 Wines</h2>
+<div class="drink-grid">
+<div class="drink">Woodbridge Pinot Noir</div>
+<div class="drink">Robert Mondavi Cabernet Sauvignon</div>
+<div class="drink">Pinot Grigio</div>
+<div class="drink">Moscato</div>
+</div>
+</div>
+
+<div class="category">
+<h2>🍾 Champagne</h2>
+<div class="drink-grid">
+<div class="drink">Moët Impérial Brut</div>
+<div class="drink">Moët Impérial Rosé</div>
+</div>
+</div>
+
+<div class="info-card">
+
+<h2>Guest Information</h2>
+
+<p><strong>Phone:</strong> 610-2582</p>
+<br>
+
+<p>
+<strong>Address:</strong><br>
+33 Hubert Rance Street<br>
+Vistabella, San Fernando<br>
+Trinidad & Tobago
+</p>
+
+<br>
+
+<p>
+<strong>WiFi:</strong><br>
+SFYC Guest<br>
+Password: 012345678
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="floating">
+
+<a href="tel:6102582" class="float-btn">📞</a>
+
+<a href="#top" class="float-btn">⬆️</a>
+
+</div>
+
+<footer>
+San Fernando Yacht Club © 2026
+</footer>
+
+<script>
+
+const sections=document.querySelectorAll('.section');
+
+window.addEventListener('scroll',()=>{
+
+sections.forEach(section=>{
+const top=section.getBoundingClientRect().top;
+
+if(top<window.innerHeight-100){
+section.classList.add('show');
+}
+});
+
+const scrollTop=document.documentElement.scrollTop;
+const height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+
+document.getElementById('progress').style.width=
+(scrollTop/height)*100+'%';
+
+});
+
+</script>
+
+</body>
+</html>
